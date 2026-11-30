@@ -20,12 +20,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val permissions = arrayOf(
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+            // رفض الأذونات لا يمنع عرض بيانات الراديو العامة المتاحة من النظام.
+            // الموقع يقرأ فقط عند بدء تسجيل جلسة والضغط على زر التسجيل.
+        }.launch(arrayOf(
             android.Manifest.permission.READ_PHONE_STATE,
-            android.Manifest.permission.ACCESS_COARSE_LOCATION
-        )
-        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
-            .launch(permissions)
+            android.Manifest.permission.ACCESS_COARSE_LOCATION,
+            android.Manifest.permission.ACCESS_FINE_LOCATION
+        ))
 
         setContent {
             NetworkInspectorTheme {
